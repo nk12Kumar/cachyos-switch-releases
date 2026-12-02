@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CachyOS Switch — your Linux desktop on Windows</title>
+    <meta name="description" content="Open your CachyOS desktop in a window on Windows, or restart straight into it. A small Windows app for a dual-boot laptop." />
+    <style>
+      :root {
+        --bg: #080b10;
+        --panel: #101823;
+        --line: rgba(255, 255, 255, 0.09);
+        --text: #e9f0f7;
+        --muted: #93a3b7;
+        --accent: #4fd6e8;
+        --accent-2: #37d39a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(1200px 600px at 20% -10%, rgba(79, 214, 232, 0.14), transparent 60%), var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 72px 24px 96px; }
+      header { display: flex; align-items: center; gap: 10px; margin-bottom: 56px; }
+      .mark {
+        width: 18px; height: 18px; border-radius: 5px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 18px rgba(79, 214, 232, 0.5);
+      }
+      .brand { font-weight: 600; letter-spacing: 0.2px; }
+      .brand span { color: var(--muted); font-weight: 500; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-left: 8px; }
+      h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -1px; margin: 0 0 18px; }
+      h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lede { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 0 32px; }
+      .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 13px 22px; border-radius: 12px; text-decoration: none;
+        font-weight: 600; font-size: 15px; border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04222a; }
+      .btn.ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--line); color: var(--text); }
+      .meta { font-size: 13px; color: #6d7d90; margin-bottom: 48px; }
+      figure { margin: 0 0 16px; }
+      figure img { width: 100%; border-radius: 16px; border: 1px solid var(--line); display: block; }
+      figcaption { font-size: 13px; color: #6d7d90; margin-top: 10px; }
+      h2 { font-size: 22px; margin: 56px 0 16px; letter-spacing: -0.3px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+      .card h3 { margin: 0 0 6px; font-size: 15px; }
+      .card p { margin: 0; font-size: 14px; color: var(--muted); }
+      ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+      li { margin-bottom: 8px; }
+      code { background: rgba(255, 255, 255, 0.06); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+      pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13px; }
+      footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: #6d7d90; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="mark"></span>
+        <span class="brand">CachyOS<span>Switch</span></span>
+      </header>
+
+      <h1>Your Linux desktop,<br /><em>one click away.</em></h1>
+      <p class="lede">
+        A tiny Windows app for a laptop that dual-boots CachyOS. Open your Linux
+        desktop in a window while Windows keeps running — or hand the whole machine
+        to CachyOS and come back in a minute.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="releases/0.1.0/CachyOS-Switch-0.1.0-portable.exe">Download portable .exe</a>
+        <a class="btn ghost" href="releases/0.1.0/CachyOS-Switch-0.1.0-setup.exe">Installer</a>
+      </div>
+      <p class="meta">Windows 11 x64 · 3.2 MB · preview build</p>
+
+      <figure>
+        <img src="docs/desktop.png" alt="A CachyOS desktop with a panel and wallpaper inside one window on Windows" />
+        <figcaption>The whole CachyOS desktop, panel and wallpaper included, inside one ordinary Windows window.</figcaption>
+      </figure>
+
+      <h2>Two buttons, one job each</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Open CachyOS</h3>
+          <p>A real CachyOS userland — pacman, your packages, your files — composited into a single resizable window next to your Windows apps.</p>
+        </div>
+        <div class="card">
+          <h3>Restart into CachyOS</h3>
+          <p>Sets a one-shot UEFI boot to the Linux loader and reboots. Real kernel, real GPU, full speed. Windows closes, and you are back in about a minute.</p>
+        </div>
+      </div>
+
+      <h2>What it is not</h2>
+      <ul>
+        <li>Not a GPU-accelerated VM. The window runs on the WSL kernel, so CachyOS's scheduler patches and gaming performance do not come along.</li>
+        <li>Not a way to boot the CachyOS partition that lives on the same disk as Windows. That disk belongs to Windows while Windows runs — the window always shows a copy.</li>
+        <li>Not seamless for clipboard. Text does not cross reliably between the Linux window and Windows apps.</li>
+      </ul>
+
+      <h2>Before you download</h2>
+      <p class="lede" style="font-size: 15px;">
+        This is a technical preview. The Windows side is finished; the Linux side has
+        to be provisioned once by hand, which is a couple of terminal commands. The
+        buttons are verified end to end on the machine it was built for.
+      </p>
+      <pre>wsl --install --from-file cachyos.wsl
+wsl -d cachyos -u root -- pacman -S --needed labwc waybar swaybg foot thunar fuzzel</pre>
+
+      <footer>
+        Built for one dual-boot laptop, shared in case it is useful.
+        Source is private; binaries and notes live here.
+      </footer>
+    </div>
+  </body>
+</html>
